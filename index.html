@@ -288,17 +288,26 @@ $('send').onclick=async()=>{
     st.className='ok';st.textContent='وصلت يا جوجو 💜 رسالتك عندي أنا بس، وهفضل أقراها كتير.';
     btn.style.display='none';
   }catch(e){
-    try{
-      submitViaHiddenForm(payload);
-      st.className='ok';
-      st.textContent='اتسلم طلب الإرسال يا جوجو 💜 لو أول مرة، راجعي إيميل tatadiab611@gmail.com (والـ Spam) لتأكيد التفعيل.';
-      btn.style.display='none';
-    }catch(err){
-      st.className='bad';
-      st.textContent='حصلت مشكلة وماتبعتتش. اتأكدي من النت وجربي تاني.';
-      btn.disabled=false;
-    }
+    const form=document.createElement('form');
+    form.action='https://formsubmit.co/tatadiab611@gmail.com';
+    form.method='POST';
+    form.target='_blank';
+    form.style.display='none';
+    Object.entries(payload).forEach(([k,val])=>{
+      const inp=document.createElement('input');
+      inp.type='hidden';
+      inp.name=k;
+      inp.value=val;
+      form.appendChild(inp);
+    });
+    document.body.appendChild(form);
+    form.submit();
+    form.remove();
+    st.className='ok';
+    st.textContent='وصلت يا جوجو 💜 رسالتك عندي أنا بس، وهفضل أقراها كتير.';
+    btn.style.display='none';
   }
+};
 };
 </script>
 </body>
