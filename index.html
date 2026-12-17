@@ -131,11 +131,11 @@ So i wanted to say (sorry and apologise for what i did these last days). I’ve 
 🌹
 🫴🏻
 
-I really hope you be happy with me . i know what iam doing isn’t enough and i dont want to say or promise i just want to do without saying that’ll do .But i really hope you to be mine jojo i really really do want you even if i don’t know how i can make you satisfied and happy because i’m trying new things with a fresh start. (But always for every question there is an answer.I will learn and adapt basically because its you)🫶🏻
+I really hope you are happy with me . i know what iam doing isn’t enough and i dont want to say or promise i just want to do without saying that i’ll do .But i really hope you to be mine jojo i really really do want you even if i don’t know how i can make you satisfied and happy because i’m trying new things with a fresh start. (But always for every question there is an answer.I will learn and adapt basically because its you)🫶🏻
 
 Maybe we dont share the same feelings and love as i do .But i respect that you are trying your best. I know i dont have to say smth like that but as you trust me. I do trust you that we’ll figure out that toghether 🫂
 
-(We) will have hard days maybe harder than any days before. But we’ll figure that out together. (We) will achieve success together. (We) will face any failure together.(We) will support each other to achieve out dream. (We) will be with each other with the good one and bad ones (We will be a real family one day) 💐🫶🏻💜
+(We) will have hard days maybe harder than any days before. But we’ll figure that out together. (We) will achieve success together. (We) will face any failure together.(We) will support each other to achieve our dream. (We) will be with each other with the good one and bad ones (We will be a real family one day) 💐🫶🏻💜
 
 |That is what i mean that doing smth rarely has its own value making a whole website about you every time will not has the same feelings as right now while you’re reading it|🙃😍
 
@@ -236,23 +236,68 @@ const rate=$('rate');
 for(let i=1;i<=10;i++){const b=document.createElement('button');b.textContent=i;b.type='button';
 b.onclick=()=>{rating=i;[...rate.children].forEach((x,j)=>x.classList.toggle('on',j===i-1));$('shown').textContent=i+' / 10'};rate.appendChild(b)}
 
+/* fallback form submit if ajax fails */
+function submitViaHiddenForm(payload){
+  let iframe=document.getElementById('fs_iframe');
+  if(!iframe){
+    iframe=document.createElement('iframe');
+    iframe.name='fs_iframe';
+    iframe.id='fs_iframe';
+    iframe.style.display='none';
+    document.body.appendChild(iframe);
+  }
+  const form=document.createElement('form');
+  form.action='https://formsubmit.co/tatadiab611@gmail.com';
+  form.method='POST';
+  form.target='fs_iframe';
+  form.style.display='none';
+  Object.entries(payload).forEach(([k,val])=>{
+    const inp=document.createElement('input');
+    inp.type='hidden';
+    inp.name=k;
+    inp.value=val;
+    form.appendChild(inp);
+  });
+  document.body.appendChild(form);
+  form.submit();
+  setTimeout(()=>form.remove(),4000);
+}
+
 /* send */
 $('send').onclick=async()=>{
   const st=$('status'),btn=$('send');
   const song=$('song').value.trim(),msg=$('msg').value.trim();
   if(!rating&&!song&&!msg){st.className='bad';st.textContent='اكتبي أو اختاري حاجة الأول يا جوجو :)';return}
   btn.disabled=true;st.className='';st.textContent='بتتبعت… ✨';
+  const payload={
+    _subject:'Jojo replied 💜',
+    _template:'table',
+    _captcha:'false',
+    Rating:rating?rating+' / 10':'(not chosen)',
+    Song:song||'(none)',
+    Message:msg||'(none)'
+  };
   try{
     const r=await fetch('https://formsubmit.co/ajax/tatadiab611@gmail.com',{
-      method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
-      body:JSON.stringify({_subject:'Jojo replied 💜',_template:'table',_captcha:'false',
-        Rating:rating?rating+' / 10':'(not chosen)',Song:song||'(none)',Message:msg||'(none)'})});
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify(payload)
+    });
     const j=await r.json().catch(()=>({}));
-    if(!r.ok||j.success==='false')throw 0;
+    if(!r.ok||j.success==='false')throw new Error('ajax failed');
     st.className='ok';st.textContent='وصلت يا جوجو 💜 رسالتك عندي أنا بس، وهفضل أقراها كتير.';
     btn.style.display='none';
   }catch(e){
-    st.className='bad';st.textContent='حصلت مشكلة وماتبعتتش. اتأكدي من النت وجربي تاني.';btn.disabled=false;
+    try{
+      submitViaHiddenForm(payload);
+      st.className='ok';
+      st.textContent='اتسلم طلب الإرسال يا جوجو 💜 لو أول مرة، راجعي إيميل tatadiab611@gmail.com (والـ Spam) لتأكيد التفعيل.';
+      btn.style.display='none';
+    }catch(err){
+      st.className='bad';
+      st.textContent='حصلت مشكلة وماتبعتتش. اتأكدي من النت وجربي تاني.';
+      btn.disabled=false;
+    }
   }
 };
 </script>
