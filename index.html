@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For my lil jojo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Inter:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#070b14;--bur:#3d0814;--bur2:#5c0f24;--obs:#050507;--gold:#e8c99b;--cream:#f7efe6;
+--glass:rgba(20,10,22,.55);--line:rgba(232,201,155,.28)}
+*{box-sizing:border-box;margin:0}
+html,body{min-height:100%;background:var(--obs);color:var(--cream);font-family:Inter,Cairo,sans-serif;-webkit-font-smoothing:antialiased}
+body{overflow-x:hidden}
+.bg{position:fixed;inset:0;z-index:0;background:radial-gradient(ellipse at 20% 20%,var(--bur2),transparent 55%),radial-gradient(ellipse at 80% 80%,#0f1a3a,transparent 55%),linear-gradient(160deg,var(--navy),var(--obs));animation:glow 14s ease-in-out infinite alternate}
+@keyframes glow{to{filter:hue-rotate(-12deg) brightness(1.25)}}
+.dust{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.dust i{position:absolute;bottom:-10px;width:4px;height:4px;border-radius:50%;background:var(--gold);opacity:0;animation:rise linear infinite}
+@keyframes rise{10%{opacity:.7}100%{transform:translateY(-110vh) translateX(30px);opacity:0}}
+.screen{position:relative;z-index:1;min-height:100vh;min-height:100dvh;padding:max(20px,env(safe-area-inset-top)) 18px max(28px,env(safe-area-inset-bottom));transition:opacity .9s ease}
+.hide{opacity:0;pointer-events:none}
+#gate{display:flex;align-items:center;justify-content:center;position:fixed;inset:0;overflow:auto}
+.card{width:100%;max-width:430px;padding:38px 26px;text-align:center;background:var(--glass);border:1px solid var(--line);border-radius:26px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 0 70px rgba(92,15,36,.55),inset 0 0 40px rgba(232,201,155,.04)}
+h1{font-family:'Playfair Display',serif;font-weight:500;font-style:italic;font-size:clamp(28px,7vw,38px);line-height:1.25;color:var(--gold);margin-bottom:18px}
+.hint{font-size:14px;line-height:1.7;color:rgba(247,239,230,.72);margin-bottom:22px}
+input,textarea{width:100%;font:inherit;font-size:16px;color:var(--cream);background:rgba(5,5,7,.55);border:1px solid var(--line);border-radius:14px;padding:14px 16px;outline:none;transition:border-color .25s,box-shadow .25s}
+input:focus,textarea:focus,button:focus-visible{border-color:var(--gold);box-shadow:0 0 0 3px rgba(232,201,155,.18);outline:none}
+#pw{text-align:center;letter-spacing:.12em;margin-bottom:14px}
+.btn{font:inherit;font-weight:600;cursor:pointer;color:#2a0a12;background:linear-gradient(135deg,#f3dcb6,var(--gold));border:0;border-radius:14px;padding:14px 34px;transition:transform .2s,filter .2s}
+.btn:hover{filter:brightness(1.08)}.btn:active{transform:scale(.97)}.btn:disabled{opacity:.6;cursor:wait}
+.hintbtn{margin-top:12px;color:#f7efe6;background:linear-gradient(135deg,#6e0f26,#3d0814);border:1px solid rgba(232,201,155,.35);padding:10px 28px;font-size:14px}
+.hint strong{color:var(--gold);font-weight:500;font-family:'Playfair Display',serif;font-style:italic;font-size:19px}
+#hintTxt{max-height:0;overflow:hidden;opacity:0;margin-top:0;font-size:14px;color:var(--gold);transition:all .4s}
+#hintTxt.show{max-height:60px;opacity:1;margin-top:14px}
+.fl{position:absolute;bottom:-60px;opacity:0;animation:drift linear infinite}
+.fl svg{display:block;width:100%;height:100%}
+@keyframes drift{10%{opacity:.4}90%{opacity:.3}100%{transform:translateY(-115vh) translateX(var(--dx)) rotate(var(--rot));opacity:0}}
+#err{min-height:24px;margin-top:14px;font-family:Cairo,sans-serif;color:#ff9fb0;font-size:15px}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+#main{display:none;opacity:0}
+#main.show{opacity:1}
+.wrap{max-width:680px;margin:0 auto;padding-top:26px}
+.mark{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;opacity:.055;display:none}
+#main.show~.mark{display:block}
+.mark div{position:absolute;inset:-30%;transform:rotate(-18deg);font-family:'Playfair Display',serif;font-size:26px;line-height:2.4;letter-spacing:.35em;color:var(--gold);word-break:break-all;text-align:center}
+.note{font-family:Cairo,sans-serif;text-align:center;font-size:15px;color:var(--gold);margin-bottom:14px;direction:rtl}
+.tog{display:flex;justify-content:center;gap:10px;margin-bottom:20px}
+.tog button{font:inherit;font-size:14px;cursor:pointer;color:var(--cream);background:transparent;border:1px solid var(--line);border-radius:999px;padding:9px 24px;transition:all .25s}
+.tog button.on{background:linear-gradient(135deg,var(--bur2),var(--bur));border-color:var(--gold);color:var(--gold);box-shadow:0 0 18px rgba(232,201,155,.2)}
+.letter,.reply{position:relative;z-index:1;padding:32px 24px;background:var(--glass);border:1px solid var(--line);border-radius:24px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 10px 60px rgba(0,0,0,.5)}
+#text{transition:opacity .35s ease;font-size:17px;line-height:1.95;white-space:pre-line}
+#text.fade{opacity:0}
+#text p{margin-bottom:1.35em}
+#text strong{color:var(--gold);font-weight:600}
+#text.ar{font-family:Cairo,sans-serif;font-size:18.5px;line-height:2.1}
+#text.ar,#text.ar .q{direction:rtl;text-align:right}
+.q{margin:1.6em 0;padding:18px 20px;font-family:'Playfair Display',serif;font-style:italic;font-size:1.08em;line-height:1.8;color:var(--gold);background:linear-gradient(135deg,rgba(92,15,36,.55),rgba(61,8,20,.3));border:1px solid var(--gold);border-radius:16px;box-shadow:0 0 26px rgba(232,201,155,.15),inset 0 0 20px rgba(232,201,155,.05)}
+#text.ar .q{font-family:Cairo,sans-serif;font-style:normal;font-weight:600}
+.q.en{direction:ltr!important;text-align:center!important;font-size:1.5em}
+.reply{margin-top:26px;text-align:center;direction:rtl;font-family:Cairo,sans-serif}
+.reply h2{color:var(--gold);font-size:22px;margin-bottom:4px}
+.reply .sub{font-family:Inter,sans-serif;direction:ltr;font-size:13px;color:rgba(247,239,230,.6);margin:3px 0 16px}
+.reply label{display:block;margin:26px 0 10px;font-weight:600;color:var(--cream)}
+.rate{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;direction:ltr}
+.rate button{font:inherit;font-size:18px;height:48px;cursor:pointer;color:var(--cream);background:rgba(5,5,7,.5);border:1px solid var(--line);border-radius:12px;transition:all .2s}
+.rate button.on{color:#2a0a12;background:var(--gold);box-shadow:0 0 18px rgba(232,201,155,.5);transform:scale(1.06)}
+#shown{margin-top:10px;font-size:14px;color:var(--gold);min-height:20px}
+textarea{min-height:130px;resize:vertical;line-height:1.7;font-family:Cairo,sans-serif}
+#song{font-family:Cairo,Inter,sans-serif}
+#status{margin-top:16px;min-height:26px;font-size:15px;line-height:1.7}
+#status.bad{color:#ff9fb0}#status.ok{color:var(--gold)}
+.audio{position:fixed;z-index:5;top:max(14px,env(safe-area-inset-top));right:14px;display:none;align-items:center;gap:8px;font:inherit;font-size:13px;cursor:pointer;color:var(--gold);background:rgba(20,10,22,.7);border:1px solid var(--line);border-radius:999px;padding:9px 16px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.audio.show{display:flex}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="heart" viewBox="0 0 40 40"><path d="M20 35C5 24 2 12 11 8c5-2 8 1 9 4 1-3 4-6 9-4 9 4 6 16-9 27z" fill="#a3203f"/></symbol>
+<symbol id="rose" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="#7a1330"/><circle cx="20" cy="20" r="13" fill="#9b1b3c"/><path d="M20 8c8 0 12 7 9 13-2 5-9 7-13 3-4-3-3-9 2-10 4-1 7 2 5 5-1 2-4 2-5 0" fill="none" stroke="#e0607f" stroke-width="1.6" stroke-linecap="round"/><circle cx="20" cy="20" r="2.2" fill="#c4284d"/></symbol>
+<symbol id="lily" viewBox="0 0 40 40"><g fill="#f7efe6" stroke="#e8c99b" stroke-width=".8"><path id="pt" d="M20 20C14 14 16 4 20 1c4 3 6 13 0 19z"/><use href="#pt" transform="rotate(60 20 20)"/><use href="#pt" transform="rotate(120 20 20)"/><use href="#pt" transform="rotate(180 20 20)"/><use href="#pt" transform="rotate(240 20 20)"/><use href="#pt" transform="rotate(300 20 20)"/></g><g stroke="#e8c99b" stroke-width="1"><path d="M20 20V9M20 20l8-7M20 20l-8-7"/></g><g fill="#c98a3c"><circle cx="20" cy="9" r="1.6"/><circle cx="28" cy="13" r="1.6"/><circle cx="12" cy="13" r="1.6"/></g></symbol>
+</defs></svg>
+<div class="bg"></div><div class="dust" id="dust"></div>
+
+<section class="screen" id="gate">
+  <div class="card" id="card">
+    <h1>Something kinda special for my lil jojo</h1>
+    <p class="hint"><strong>Something both of us only know</strong></p>
+    <input id="pw" type="text" inputmode="text" autocomplete="off" placeholder="• • • • • • •" aria-label="Secret password">
+    <button class="btn" id="open">Open</button>
+    <div><button class="btn hintbtn" id="hintBtn" type="button">Hint</button></div>
+    <p id="hintTxt">It’s a date 💜 day / month / year</p>
+    <div id="err" role="alert"></div>
+  </div>
+</section>
+
+<section class="screen" id="main">
+  <div class="wrap">
+    <p class="note">نختبر مهارات الإنجليزي عندك ونشوف فهمتي إيه :)</p>
+    <div class="tog">
+      <button id="bEn" class="on">English</button>
+      <button id="bAr">عربي</button>
+    </div>
+    <article class="letter"><div id="text"></div></article>
+
+    <section class="reply" id="reply">
+      <h2>أغنية حاسة إنها بتوصفنا</h2>
+      <p class="sub">A song you feel describes us</p>
+      <input id="song" type="text" placeholder="اسم الأغنية / المغني أو لينك (YouTube, Spotify…)" autocomplete="off">
+      <label>تديني كام من 10؟</label>
+      <div class="rate" id="rate"></div>
+      <div id="shown"></div>
+      <label for="msg">رسالتك ليا</label>
+      <textarea id="msg" placeholder="اكتبي اللي في قلبك… محدش هيشوفه غيري"></textarea>
+      <div style="margin-top:22px"><button class="btn" id="send">ابعتي</button></div>
+      <div id="status" role="status"></div>
+    </section>
+  </div>
+</section>
+
+<div class="mark"><div id="markTxt"></div></div>
+<button class="audio" id="audio" aria-label="Play or pause music"><span id="aIcon">❚❚</span><span>Our song</span></button>
+<audio id="song-audio" src="song.mp3" loop preload="auto"></audio>
+
+<script>
+const EN=`I really thought giving you a small paper as an apology for what i did this week i felt it’s ordinary . Well atleast for me so i decided to make smth kinda special for (my future wife inshallah ) .And that’s will be our little secret no one will know about this website jojo .💐❤️
+
+So i wanted to say (sorry and apologise for what i did these last days). I’ve made mistakes and maybe i’ve kinda disappointed you but this will not be for a long time. i’ll try my best to always learn from my mistakes for you. 🫡 
+🌹
+🫴🏻
+
+I really hope you be happy with me . i know what iam doing isn’t enough and i dont want to say or promise i just want to do without saying that’ll do .But i really hope you to be mine jojo i really really do want you even if i don’t know how i can make you satisfied and happy because i’m trying new things with a fresh start. (But always for every question there is an answer.I will learn and adapt basically because its you)🫶🏻
+
+Maybe we dont share the same feelings and love as i do .But i respect that you are trying your best. I know i dont have to say smth like that but as you trust me. I do trust you that we’ll figure out that toghether 🫂
+
+(We) will have hard days maybe harder than any days before. But we’ll figure that out together. (We) will achieve success together. (We) will face any failure together.(We) will support each other to achieve out dream. (We) will be with each other with the good one and bad ones (We will be a real family one day) 💐🫶🏻💜
+
+|That is what i mean that doing smth rarely has its own value making a whole website about you every time will not has the same feelings as right now while you’re reading it|🙃😍
+
+| i’ll success in this lil exam no matter what and i’ll have you inshallah at the end of this road my little jojo|🫂💐🫶🏻
+
+|I love you 3000💜|`;
+
+const AR=`بصي، أنا بجد كنت حاسس إن إني أديكي ورقة صغيرة كاعتذار على اللي عملته الأسبوع ده حاجة عادية أوي.. يعني على الأقل بالنسبة لي، فقررت أعمل حاجة مختلفة شوية لـ (مراتي في المستقبل إن شاء الله). وده هيبقى سرنا الصغير، مفيش حد هيعرف حاجة عن الموقع ده يا جوجو. 💐❤️
+
+فكنت عايز أقول (آسف وبعتذر على اللي عملته الأيام اللي فاتت دي). أنا غلطت ويمكن خذلتك شوية، بس ده مش هيطول، وهحاول على قد ما أقدر إني دايماً أتعلم من غلطاتي عشانك. 🫡 
+🌹
+🫴🏻
+
+أنا بجد نفسي تكوني مبسوطة معايا. عارف إن اللي بعمله مش كفاية، ومش عايز أقول كلام أو أدي وعود، أنا عايز أعمل أفعال من غير كلام وبس. بس أنا بجد نفسي تكوني ليا يا جوجو، بجد بجد عايزك حتى لو مش عارف إزاي أقدر إني أرضيكي وأخليكي مبسوطة لأني بجرب حاجات جديدة ببداية جديدة. (بس دايماً لكل سؤال إجابة، وهتعلم وأتأقلم أساساً عشان إنتِ) 🫶🏻
+
+يمكن إحنا مش بنشارك نفس المشاعر والحب بنفس الدرجة اللي عندي، بس أنا محترم إنك بتحاولي تعملي اللي تقدري عليه. عارف إني مش لازم أقول حاجة زي دي، بس زي ما إنتِ واثقة فيا، أنا واثق فيكي إننا هنعرف نظبط الدنيا سوا 🫂
+
+(إحنا) هيعدي علينا أيام صعبة، ويمكن أصعب من أي أيام فاتت، بس هنعديها سوا. (إحنا) هننجح سوا. (إحنا) هنواجه أي فشل سوا. (إحنا) هنسند بعض عشان نحقق حلمنا. (إحنا) هنكون مع بعض في الحلو والوحش (وهنكون عيلة بجد في يوم من الأيام) 💐🫶🏻💜
+
+|وده قصدي إن لما تعمل حاجة نادرة بيكون ليها قيمتها الخاصة، إنك تعمل موقع كامل عنك كل شوية مش هيبقى بنفس إحساس دلوقتي وإنتِ بتقرأيه|🙃😍
+
+|أنا هنجح في الامتحان الصغير ده مهما حصل وهتكوني ليا إن شاء الله في آخر الطريق ده يا جوجو|🫂💐🫶🏻
+
+|i love you 3000|`;
+
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+
+function render(src){
+  return src.split(/\n\s*\n/).map(p=>{
+    p=p.trim();
+    const m=p.match(/^\|\s*(.+?)\s*\|(.*)$/s);
+    if(m){
+      const en=/^[\x00-\x7F]*$/.test(m[1])&&/love you/i.test(m[1]);
+      return `<div class="q${en?' en':''}">${esc(m[1])}${m[2]?' '+esc(m[2].trim()):''}</div>`;
+    }
+    return '<p>'+esc(p).replace(/\(\s*([^()]*?)\s*\)/g,'<strong>$1</strong>')+'</p>';
+  }).join('');
+}
+
+/* floating particles */
+(()=>{const d=$('dust');for(let i=0;i<26;i++){const s=document.createElement('i');
+s.style.left=Math.random()*100+'%';s.style.animationDuration=9+Math.random()*12+'s';
+s.style.animationDelay=-Math.random()*20+'s';const z=2+Math.random()*3;s.style.width=s.style.height=z+'px';d.appendChild(s)}})();
+
+/* hearts, roses, lilies */
+(()=>{const d=$('dust'),k=['heart','rose','lily','heart','rose','lily'];
+for(let i=0;i<20;i++){const e=document.createElement('div');e.className='fl';
+const z=20+Math.random()*30;e.style.width=e.style.height=z+'px';e.style.left=Math.random()*96+'%';
+e.style.setProperty('--dx',(Math.random()*120-60)+'px');e.style.setProperty('--rot',(Math.random()*160-80)+'deg');
+e.style.animationDuration=18+Math.random()*20+'s';e.style.animationDelay=-Math.random()*36+'s';
+e.innerHTML='<svg><use href="#'+k[i%k.length]+'"/></svg>';d.appendChild(e)}})();
+
+/* gate */
+const audio=$('song-audio');
+function unlock(){
+  const v=$('pw').value.replace(/\s+/g,'');
+  if(v==='7/9/2025'){
+    $('err').textContent='';
+    $('gate').classList.add('hide');
+    setTimeout(()=>{$('gate').style.display='none';const m=$('main');m.style.display='block';
+      requestAnimationFrame(()=>m.classList.add('show'));scrollTo(0,0)},900);
+    audio.volume=0;audio.play().then(()=>{let t=setInterval(()=>{audio.volume=Math.min(1,audio.volume+.05);if(audio.volume>=1)clearInterval(t)},120)}).catch(()=>{});
+    $('audio').classList.add('show');
+  }else{
+    $('err').textContent='مش دي كلمة السر يا جوجو، جربي تاني :)';
+    $('card').classList.remove('shake');void $('card').offsetWidth;$('card').classList.add('shake');
+  }
+}
+$('open').onclick=unlock;
+$('hintBtn').onclick=()=>$('hintTxt').classList.toggle('show');
+$('pw').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
+
+/* audio pill */
+function syncIcon(){$('aIcon').textContent=audio.paused?'▶':'❚❚'}
+$('audio').onclick=()=>{audio.paused?audio.play().catch(()=>{}):audio.pause()};
+audio.onplay=audio.onpause=syncIcon;
+
+/* letter + language */
+$('markTxt').textContent=('7/9/2025 ♡ ').repeat(160);
+const t=$('text');
+function setLang(l){
+  t.classList.add('fade');
+  setTimeout(()=>{
+    t.innerHTML=render(l==='ar'?AR:EN);
+    t.classList.toggle('ar',l==='ar');
+    document.documentElement.lang=l;
+    $('bEn').classList.toggle('on',l==='en');$('bAr').classList.toggle('on',l==='ar');
+    t.classList.remove('fade');
+  },300);
+}
+$('bEn').onclick=()=>setLang('en');$('bAr').onclick=()=>setLang('ar');
+t.innerHTML=render(EN);
+
+/* rating */
+let rating=0;
+const rate=$('rate');
+for(let i=1;i<=10;i++){const b=document.createElement('button');b.textContent=i;b.type='button';
+b.onclick=()=>{rating=i;[...rate.children].forEach((x,j)=>x.classList.toggle('on',j===i-1));$('shown').textContent=i+' / 10'};rate.appendChild(b)}
+
+/* send */
+$('send').onclick=async()=>{
+  const st=$('status'),btn=$('send');
+  const song=$('song').value.trim(),msg=$('msg').value.trim();
+  if(!rating&&!song&&!msg){st.className='bad';st.textContent='اكتبي أو اختاري حاجة الأول يا جوجو :)';return}
+  btn.disabled=true;st.className='';st.textContent='بتتبعت… ✨';
+  try{
+    const r=await fetch('https://formsubmit.co/ajax/tatadiab611@gmail.com',{
+      method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({_subject:'Jojo replied 💜',_template:'table',_captcha:'false',
+        Rating:rating?rating+' / 10':'(not chosen)',Song:song||'(none)',Message:msg||'(none)'})});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||j.success==='false')throw 0;
+    st.className='ok';st.textContent='وصلت يا جوجو 💜 رسالتك عندي أنا بس، وهفضل أقراها كتير.';
+    btn.style.display='none';
+  }catch(e){
+    st.className='bad';st.textContent='حصلت مشكلة وماتبعتتش. اتأكدي من النت وجربي تاني.';btn.disabled=false;
+  }
+};
+</script>
+</body>
+</html>
