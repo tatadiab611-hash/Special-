@@ -285,7 +285,7 @@ $('send').onclick=async()=>{
     });
     const j=await r.json().catch(()=>({}));
     if(!r.ok||j.success==='false')throw new Error('ajax failed');
-    st.className='ok';st.textContent='وصلت يا جوجو 💜 رسالتك عندي أنا بس، وهفضل أقراها كتير.';
+    st.className='ok';st.textContent='وصلت الرساله اععع 💜';
     btn.style.display='none';
   }catch(e){
     const form=document.createElement('form');
@@ -304,7 +304,7 @@ $('send').onclick=async()=>{
     form.submit();
     form.remove();
     st.className='ok';
-    st.textContent='وصلت الرساله اععع 💜 .';
+    st.textContent=' في حاجه غلط في النت عندك الماو 😀.';
     btn.style.display='none';
   }
 };
